@@ -1,0 +1,38 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "L U M A N T I R",
+        "description": "The whole world, live. Get your key (lum_...) at {key_url}",
+        "data": {
+          "api_key": "API key",
+          "country": "Country (name or ISO code)",
+          "region": "Region to follow (optional)"
+        },
+        "data_description": {
+          "country": "Events in your country are counted for this country.",
+          "region": "For example: europe, middle east, hormuz, black sea, taiwan. Some regions also get a tension sensor on plans that include it."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "This key is invalid or revoked. Get a new one on the Lumantir site.",
+      "rate_limited": "This key has used its requests for now. Try again later.",
+      "cannot_connect": "Could not reach Lumantir. Check the connection and try again."
+    },
+    "abort": {
+      "already_configured": "This key, country and region are already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "L U M A N T I R",
+        "description": "Each update uses your plan's daily requests. The world risk refreshes every 3 hours.",
+        "data": {
+          "scan_interval_minutes": "Update every (minutes, minimum 15)"
+        }
+      }
+    }
+  }
+}
