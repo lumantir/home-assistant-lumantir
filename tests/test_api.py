@@ -76,7 +76,7 @@ def test_manifest():
 
 
 def test_hacs_and_translations():
-    assert load("hacs.json") == {"name": "Lumantir", "render_readme": True, "homeassistant": "2024.1.0"}
+    assert load("hacs.json") == {"name": "Lumantir", "homeassistant": "2024.1.0"}
     assert load("custom_components/lumantir/strings.json") == load("custom_components/lumantir/translations/en.json")
 
 
