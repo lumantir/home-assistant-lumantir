@@ -32,9 +32,10 @@ def test_highest_level():
 
 
 def test_resolve_region():
-    assert logic.resolve_region("Black Sea") == {"tension": "mar_negro", "events": "europa"}
-    assert logic.resolve_region("europe") == {"events": "europa"}
-    assert logic.resolve_region("oriente_medio") == {"events": "oriente_medio"}
+    assert logic.resolve_region("Black Sea") == {"tension": "mar_negro", "events": "europe"}
+    assert logic.resolve_region("europe") == {"events": "europe"}
+    assert logic.resolve_region("middle east") == {"events": "middle_east"}
+    assert logic.resolve_region("oriente_medio") == {"events": "middle_east"}  # the old id, saved before
     assert logic.resolve_region("") == {}
 
 
@@ -62,23 +63,23 @@ async def test_first_refresh_entry_plan(api, server):
     assert s.world["level"] == 3
     assert len(s.events) == 3 and s.new_events == []
     assert s.tension is None and s.tension_locked is True
-    assert server.tools() == ["estado_do_mundo", "eventos", "tensao"]
+    assert server.tools() == ["world_state", "events", "tension"]
     # tension is not asked again once the plan said no; the world waits for its slower cadence
     await r.refresh(1000 + 1800)
-    assert server.tools()[3:] == ["eventos"]
+    assert server.tools()[3:] == ["events"]
 
 
 async def test_tension_on_paid_plan(paid_api, paid_server):
     s = await Refresher(paid_api, region="persian gulf").refresh(0)
     assert s.tension == {"score": 64, "name": "Persian Gulf", "level": "tension",
                          "answer": "Persian Gulf: tension (64 of 100): GPS jammed and ships dark.", "updated_at": None}
-    assert paid_server.args("tensao")[0]["regiao"] == "golfo_persico"
-    assert paid_server.args("eventos")[0]["regiao"] == "oriente_medio"
+    assert paid_server.args("tension")[0]["region"] == "golfo_persico"
+    assert paid_server.args("events")[0]["region"] == "middle_east"
 
 
 async def test_no_region_means_no_tension_call(api, server):
     await Refresher(api, country="AA").refresh(0)
-    assert "tensao" not in server.tools()
+    assert "tension" not in server.tools()
 
 
 async def test_new_events_fire_once(api, server):
@@ -96,8 +97,8 @@ async def test_world_refreshes_on_its_own_cadence(api, server):
     await r.refresh(0)
     await r.refresh(60 * 60)
     await r.refresh(180 * 60)
-    assert server.tools().count("estado_do_mundo") == 2
-    assert server.tools().count("eventos") == 3
+    assert server.tools().count("world_state") == 2
+    assert server.tools().count("events") == 3
 
 
 async def test_rate_limit_keeps_last_values(api, server):

@@ -14,18 +14,18 @@ async def test_wire_format(api, server):
     d = await api.world()
     assert d["risco"]["nivel"] == 3
     call = server.calls[0]
-    assert call["body"]["method"] == "tools/call" and call["body"]["params"]["name"] == "estado_do_mundo"
-    assert call["body"]["params"]["arguments"] == {"lingua": "en"}
+    assert call["body"]["method"] == "tools/call" and call["body"]["params"]["name"] == "world_state"
+    assert call["body"]["params"]["arguments"] == {"language": "en"}
     assert call["headers"]["Authorization"] == f"Bearer {KEY}"
-    assert server.tools() == ["estado_do_mundo"]  # no initialize
+    assert server.tools() == ["world_state"]  # no initialize
 
 
 async def test_events_arguments(api, server):
     await api.events(country="BR")
-    await api.events(region="europa")
-    a, b = server.args("eventos")
-    assert a == {"horas": 24, "limite": 20, "pais": "BR", "lingua": "en"}
-    assert b == {"horas": 24, "limite": 20, "regiao": "europa", "lingua": "en"}
+    await api.events(region="europe")
+    a, b = server.args("events")
+    assert a == {"hours": 24, "limit": 20, "country": "BR", "language": "en"}
+    assert b == {"hours": 24, "limit": 20, "region": "europe", "language": "en"}
 
 
 async def test_sse(session):
@@ -67,7 +67,7 @@ def load(name):
 
 def test_manifest():
     m = load("custom_components/lumantir/manifest.json")
-    assert m["domain"] == "lumantir" and m["name"] == "Lumantir" and m["version"] == "0.1.0"
+    assert m["domain"] == "lumantir" and m["name"] == "Lumantir" and m["version"] == "0.1.1"
     assert m["iot_class"] == "cloud_polling" and m["config_flow"] is True and m["requirements"] == []
     assert m["codeowners"] == ["@lumantir"]
     assert m["documentation"] == "https://github.com/lumantir/home-assistant-lumantir"
