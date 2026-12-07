@@ -89,7 +89,7 @@ def _int(v) -> int | None:
 
 
 class LumantirApi:
-    """`await api.call("estado_do_mundo")`. Takes any aiohttp-like session (Home Assistant's shared one in production)."""
+    """`await api.call("world_state")`. Takes any aiohttp-like session (Home Assistant's shared one in production)."""
 
     def __init__(self, session: aiohttp.ClientSession, api_key: str, *, base_url: str = DEFAULT_URL, timeout: float = 30.0):
         self.session = session
@@ -102,7 +102,7 @@ class LumantirApi:
         if not self.api_key:
             raise AuthError(MSG_NO_KEY)
         args = {k: v for k, v in arguments.items() if v is not None}
-        args.setdefault("lingua", "en")
+        args.setdefault("language", "en")
         body = {"jsonrpc": "2.0", "id": next(self._ids), "method": "tools/call", "params": {"name": tool, "arguments": args}}
         headers = {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json",
                    "Accept": "application/json, text/event-stream", "MCP-Protocol-Version": PROTOCOL_VERSION,
@@ -144,10 +144,10 @@ class LumantirApi:
 
     # The three calls the integration makes.
     async def world(self) -> dict:
-        return await self.call("estado_do_mundo")
+        return await self.call("world_state")
 
     async def events(self, *, country: str | None = None, region: str | None = None, hours: int = 24, limit: int = 20) -> dict:
-        return await self.call("eventos", horas=hours, limite=limit, pais=country or None, regiao=None if country else region)
+        return await self.call("events", hours=hours, limit=limit, country=country or None, region=None if country else region)
 
     async def tension(self, region_id: str) -> dict:
-        return await self.call("tensao", regiao=region_id)
+        return await self.call("tension", region=region_id)

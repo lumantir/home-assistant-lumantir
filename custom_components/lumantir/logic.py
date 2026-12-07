@@ -14,45 +14,49 @@ LEVELS = ("verde", "amarelo", "laranja", "vermelho")
 LEVEL_NAMES = {"verde": "green", "amarelo": "yellow", "laranja": "orange", "vermelho": "red"}
 LEVEL_OPTIONS = ["none", "green", "yellow", "orange", "red"]
 TENSION_LEVELS = {"calmo": "calm", "atencao": "watch", "tensao": "tension", "alerta": "alert"}
-EVENT_REGIONS = ("americas", "europa", "africa", "oriente_medio", "asia", "oceania", "oceano")
+EVENT_REGIONS = ("americas", "europe", "africa", "middle_east", "asia", "oceania", "ocean")
+# The Portuguese region ids the events tool used before: a region saved as "oriente_medio" keeps working.
+OLD_EVENT_REGIONS = {"europa": "europe", "oriente_medio": "middle_east", "oceano": "ocean"}
 
 # Region names in plain words -> what the events tool and the tension tool understand.
 REGIONS: dict[str, dict[str, str]] = {
-    "hormuz": {"tension": "golfo_persico", "events": "oriente_medio"},
-    "strait of hormuz": {"tension": "golfo_persico", "events": "oriente_medio"},
-    "persian gulf": {"tension": "golfo_persico", "events": "oriente_medio"},
-    "gulf": {"tension": "golfo_persico", "events": "oriente_medio"},
-    "red sea": {"events": "oriente_medio"},
-    "bab el mandeb": {"events": "oriente_medio"},
-    "suez": {"events": "oriente_medio"},
-    "black sea": {"tension": "mar_negro", "events": "europa"},
-    "bosphorus": {"tension": "mar_negro", "events": "europa"},
-    "baltic": {"tension": "baltico", "events": "europa"},
-    "baltic sea": {"tension": "baltico", "events": "europa"},
+    "hormuz": {"tension": "golfo_persico", "events": "middle_east"},
+    "strait of hormuz": {"tension": "golfo_persico", "events": "middle_east"},
+    "persian gulf": {"tension": "golfo_persico", "events": "middle_east"},
+    "gulf": {"tension": "golfo_persico", "events": "middle_east"},
+    "red sea": {"events": "middle_east"},
+    "bab el mandeb": {"events": "middle_east"},
+    "suez": {"events": "middle_east"},
+    "black sea": {"tension": "mar_negro", "events": "europe"},
+    "bosphorus": {"tension": "mar_negro", "events": "europe"},
+    "baltic": {"tension": "baltico", "events": "europe"},
+    "baltic sea": {"tension": "baltico", "events": "europe"},
     "taiwan": {"tension": "taiwan", "events": "asia"},
     "taiwan strait": {"tension": "taiwan", "events": "asia"},
     "malacca": {"events": "asia"},
     "panama": {"events": "americas"},
     "panama canal": {"events": "americas"},
-    "middle east": {"events": "oriente_medio"},
-    "europe": {"events": "europa"},
+    "middle east": {"events": "middle_east"},
+    "europe": {"events": "europe"},
     "africa": {"events": "africa"},
     "asia": {"events": "asia"},
     "oceania": {"events": "oceania"},
     "americas": {"events": "americas"},
-    "ocean": {"events": "oceano"},
+    "ocean": {"events": "ocean"},
 }
 
 
 def resolve_region(region: str | None) -> dict[str, str]:
-    """'Black Sea' -> {'tension': 'mar_negro', 'events': 'europa'}. A server id ('europa') is accepted as is."""
+    """'Black Sea' -> {'tension': 'mar_negro', 'events': 'europe'}. A server id ('europe') is accepted as is."""
     key = re.sub(r"\s+", " ", str(region or "").strip().lower())
     if not key:
         return {}
     if key in REGIONS:
         return dict(REGIONS[key])
-    if key.replace(" ", "_") in EVENT_REGIONS:
-        return {"events": key.replace(" ", "_")}
+    rid = key.replace(" ", "_")
+    rid = OLD_EVENT_REGIONS.get(rid, rid)
+    if rid in EVENT_REGIONS:
+        return {"events": rid}
     return {"tension": key.replace(" ", "_")}
 
 

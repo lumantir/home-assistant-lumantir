@@ -20,6 +20,6 @@ LATEST_IN_ATTRIBUTES = 5
 KEEP_SEEN_HOURS = 72
 
 DEFAULT_URL = "https://lumantir.com/mcp"
-KEY_URL = "https://lumantir.com/en/agente/"
+KEY_URL = "https://lumantir.com/en/agent/"
 SITE_URL = "https://lumantir.com"
-VERSION = "0.1.0"
+VERSION = "0.1.1"
