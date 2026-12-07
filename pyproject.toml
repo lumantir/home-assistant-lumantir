@@ -1,6 +1,6 @@
 [project]
 name = "home-assistant-lumantir"
-version = "0.1.0"
+version = "0.1.1"
 description = "Lumantir for Home Assistant: the world's risk level and the latest events in your country."
 license = "MIT"
 requires-python = ">=3.11"

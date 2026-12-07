@@ -4,7 +4,7 @@
 <p align="center"><b>The whole world, live, in Home Assistant.</b><br>We compute the future.</p>
 
 <p align="center">
-<a href="https://lumantir.com/en/agente/"><b>Get your key</b></a> ·
+<a href="https://lumantir.com/en/agent/"><b>Get your key</b></a> ·
 <a href="https://lumantir.com">lumantir.com</a> ·
 <a href="#install">Install</a> ·
 <a href="#sensors">Sensors</a> ·
@@ -48,7 +48,7 @@ Then go to *Settings → Devices & services → Add integration → Lumantir* an
 
 | Field | What to put |
 |---|---|
-| API key | Your key (`lum_...`). Get it at **[lumantir.com/en/agente](https://lumantir.com/en/agente/)**. |
+| API key | Your key (`lum_...`). Get it at **[lumantir.com/en/agent](https://lumantir.com/en/agent/)**. |
 | Country | Where "events in your country" are counted. Defaults to your Home Assistant country. A name or an ISO code. |
 | Region (optional) | A region to follow, such as `europe`, `middle east`, `hormuz`, `black sea`, `taiwan` or `baltic`. |
 
@@ -146,7 +146,7 @@ The tests run against a local fake server; no key and no Home Assistant needed. 
 
 ## License
 
-MIT for this code. The answers belong to Lumantir and follow the [terms of use](https://lumantir.com/en/agente/#termos): personal or internal use, no resale, no model training.
+MIT for this code. The answers belong to Lumantir and follow the [terms of use](https://lumantir.com/en/agent/#termos): personal or internal use, no resale, no model training.
 
 ---
 
